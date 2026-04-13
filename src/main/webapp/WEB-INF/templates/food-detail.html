@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết món ăn</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f7f6; padding: 40px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .success-flash { background: #d4edda; color: #155724; padding: 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; border: 1px solid #c3e6cb; text-align: center;}
+        .img-box { text-align: center; margin-top: 20px; background: #fafafa; padding: 15px; border: 1px dashed #ccc; border-radius: 8px;}
+        img { max-width: 100%; border-radius: 8px; }
+        .code-box { background: #e9ecef; padding: 8px; font-family: monospace; border-radius: 4px; display: inline-block; margin-top: 10px; word-break: break-all;}
+        .btn { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div th:if="${message}" class="success-flash" th:text="${message}"></div>
+
+    <h2 style="border-bottom: 2px solid #007bff; padding-bottom: 10px;">Chi tiết món ăn</h2>
+
+    <p><strong>Tên món:</strong> <span th:text="${food.name}"></span></p>
+    <p><strong>Danh mục:</strong> <span th:text="${food.category}"></span></p>
+    <p><strong>Giá tiền:</strong> <span th:text="${#numbers.formatDecimal(food.price, 0, 'COMMA', 0, 'POINT')}"></span> VNĐ</p>
+
+</div>
+
+</body>
+</html>
